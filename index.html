@@ -10,18 +10,38 @@
     />
     <meta
       name="keywords"
-      content="Xtensor, xtensor.de, cloudservices.xtensor.de, virtual cloud, model hosting, training infrastructure, Xtensor Terminal, cloud compute waitlist"
+      content="Xtensor, xtensor.de, cloudservices.xtensor.de, virtual cloud, model hosting, training infrastructure, Xtensor Terminal, cloud compute waitlist, remote engineering careers"
     />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="googlebot" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="author" content="Xtensor" />
+    <meta name="application-name" content="Xtensor" />
+    <meta name="apple-mobile-web-app-title" content="Xtensor" />
     <meta name="theme-color" content="#0a0e1a" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="content-language" content="en" />
+
+    <!-- Icons, Manifest & Discovery -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://xtensor.de/sitemap.xml" />
+    <link rel="author" href="/humans.txt" />
 
     <!-- Canonical & Domain Alternates -->
     <link rel="canonical" href="https://xtensor.de/" />
     <link rel="alternate" hreflang="en" href="https://xtensor.de/" />
     <link rel="alternate" hreflang="x-default" href="https://xtensor.de/" />
     <link rel="alternate" href="https://cloudservices.xtensor.de/" title="Xtensor Cloud Services" />
+
+    <!-- Performance Hints -->
+    <link rel="dns-prefetch" href="https://xtensor.de" />
+    <link rel="dns-prefetch" href="https://cloudservices.xtensor.de" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
@@ -33,14 +53,29 @@
       property="og:description"
       content="Virtual cloud compute for hosting and training on xtensor.de and cloudservices.xtensor.de. Explore tiers, join the waitlist, and download Xtensor Terminal."
     />
+    <meta property="og:image" content="https://xtensor.de/og-xtensor.jpg" />
+    <meta property="og:image:secure_url" content="https://xtensor.de/og-xtensor.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta
+      property="og:image:alt"
+      content="Xtensor interlocking royal cobalt and midnight navy chevron mark beside minimalist virtual cloud architecture"
+    />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:domain" content="xtensor.de" />
     <meta name="twitter:url" content="https://xtensor.de/" />
     <meta name="twitter:title" content="Xtensor — Virtual Cloud for Hosting &amp; Training" />
     <meta
       name="twitter:description"
       content="Virtual cloud compute for hosting and training on xtensor.de and cloudservices.xtensor.de. Explore tiers, join the waitlist, and download Xtensor Terminal."
+    />
+    <meta name="twitter:image" content="https://xtensor.de/og-xtensor.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Xtensor interlocking royal cobalt and midnight navy chevron mark beside minimalist virtual cloud architecture"
     />
 
     <!-- Core Multi-Domain Structured Data (Schema.org JSON-LD) -->
@@ -53,10 +88,33 @@
             "@id": "https://xtensor.de/#organization",
             "name": "Xtensor",
             "url": "https://xtensor.de/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://xtensor.de/og-xtensor.jpg",
+              "width": 1376,
+              "height": 768
+            },
+            "image": "https://xtensor.de/og-xtensor.jpg",
             "email": "capacity@xtensor.de",
             "sameAs": [
               "https://xtensor.de/",
               "https://cloudservices.xtensor.de/"
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "sales",
+                "email": "capacity@xtensor.de",
+                "url": "https://xtensor.de/#contact",
+                "availableLanguage": ["English"]
+              },
+              {
+                "@type": "ContactPoint",
+                "contactType": "human resources",
+                "email": "careers@xtensor.de",
+                "url": "https://xtensor.de/#careers",
+                "availableLanguage": ["English"]
+              }
             ],
             "description": "Virtual cloud infrastructure platform for model hosting and distributed training across North America, Europe, and India.",
             "areaServed": ["US", "CA", "GB", "EU", "IN"]
@@ -66,6 +124,7 @@
             "@id": "https://xtensor.de/#website",
             "name": "Xtensor",
             "url": "https://xtensor.de/",
+            "inLanguage": "en",
             "publisher": {"@id": "https://xtensor.de/#organization"},
             "description": "Official Xtensor platform for virtual hosting, training compute, Xtensor Terminal downloads, and remote careers."
           },
@@ -74,34 +133,103 @@
             "@id": "https://cloudservices.xtensor.de/#website",
             "name": "Xtensor Cloud Services",
             "url": "https://cloudservices.xtensor.de/",
+            "inLanguage": "en",
             "publisher": {"@id": "https://xtensor.de/#organization"},
             "description": "Virtual compute catalog, capacity status, and waitlist access for Xtensor hosting and training tiers."
+          },
+          {
+            "@type": "Service",
+            "@id": "https://cloudservices.xtensor.de/#service",
+            "name": "Xtensor Cloud Services",
+            "serviceType": "Virtual Cloud Compute for Hosting and Training",
+            "url": "https://cloudservices.xtensor.de/#compute",
+            "provider": {"@id": "https://xtensor.de/#organization"},
+            "areaServed": ["US", "CA", "GB", "EU", "IN"],
+            "description": "Standard hosting and Enterprise training virtual pools available across Oregon, Virginia, Frankfurt, and Mumbai. All tiers are currently reserved or busy with waitlist access."
           },
           {
             "@type": "SoftwareApplication",
             "@id": "https://xtensor.de/#terminal",
             "name": "Xtensor Terminal",
             "url": "https://xtensor.de/#download",
+            "downloadUrl": "https://xtensor.de/#download",
             "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Virtual Cloud Client",
             "operatingSystem": "Windows 10, Windows 11, Linux",
             "publisher": {"@id": "https://xtensor.de/#organization"},
-            "description": "Desktop workspace for managing virtual hosting and training environments. Restricted to signed-in accounts with approved download privilege.",
+            "description": "Desktop client for Windows and Linux to connect to virtual hosting and training environments. Restricted to signed-in accounts with approved download privilege.",
             "offers": {
               "@type": "Offer",
               "price": "0",
-              "priceCurrency": "USD"
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/LimitedAvailability"
             }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://xtensor.de/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is the difference between xtensor.de and cloudservices.xtensor.de?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "xtensor.de is the main Xtensor site featuring platform overview, Xtensor Terminal downloads, company details, remote careers, and contact. cloudservices.xtensor.de hosts the virtual compute catalog, pool status, and priority waitlist."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are Xtensor virtual compute pools currently open?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All Standard hosting and Enterprise training pools are currently Reserved or Busy. Teams can join the priority waitlist on cloudservices.xtensor.de or contact capacity@xtensor.de for dedicated pool planning."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who can download Xtensor Terminal for Windows and Linux?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Xtensor Terminal desktop installers for Windows (x64, ARM64) and Linux (.deb, .rpm, AppImage) are restricted to signed-in users with approved download privilege."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Xtensor require a college degree for open roles?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Xtensor values proven skills and hands-on experience over formal degrees across all fully remote roles in North America, the UK, and Europe."
+                }
+              }
+            ]
           }
         ]
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:960px;margin:0 auto;padding:40px 24px;font-family:system-ui,-apple-system,sans-serif;color:#0a0e1a;background:#f8f9fb;line-height:1.6;">
+        <h1>Xtensor — Virtual Cloud for Hosting &amp; Training</h1>
+        <p>
+          Xtensor provides virtual cloud infrastructure for model hosting and distributed training on
+          <a href="https://xtensor.de/">xtensor.de</a> and
+          <a href="https://cloudservices.xtensor.de/">cloudservices.xtensor.de</a>.
+        </p>
+        <nav aria-label="Xtensor pages">
+          <ul>
+            <li><a href="https://cloudservices.xtensor.de/#compute">Compute Catalog &amp; Waitlist</a> — Standard hosting and Enterprise training pools (currently Reserved or Busy; waitlist open).</li>
+            <li><a href="https://xtensor.de/#download">Download Xtensor Terminal</a> — Windows and Linux desktop installers for signed-in accounts with approved download privilege.</li>
+            <li><a href="https://xtensor.de/#about">About Xtensor</a> — Global virtual cloud infrastructure across Oregon, Virginia, Frankfurt, and Mumbai.</li>
+            <li><a href="https://xtensor.de/#careers">Remote Careers</a> — Fully remote roles across North America, the UK, and Europe. We value skills and experience over degrees.</li>
+            <li><a href="https://xtensor.de/#contact">Contact &amp; Capacity Requests</a> — Reach capacity@xtensor.de or careers@xtensor.de.</li>
+          </ul>
+        </nav>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

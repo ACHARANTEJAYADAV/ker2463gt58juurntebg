@@ -3,7 +3,7 @@ import {ArrowUpRight, X, AlertCircle, CheckCircle2} from 'lucide-react';
 
 type Department = 'All' | 'Engineering' | 'Infrastructure' | 'Product';
 
-interface OpenRole {
+export interface OpenRole {
   id: string;
   title: string;
   department: Exclude<Department, 'All'>;
@@ -15,7 +15,7 @@ interface OpenRole {
 
 const DEPARTMENTS: Department[] = ['All', 'Engineering', 'Infrastructure', 'Product'];
 
-const OPEN_ROLES: OpenRole[] = [
+export const OPEN_ROLES: OpenRole[] = [
   {
     id: 'staff-systems-eng',
     title: 'Staff Systems Engineer',

@@ -1,0 +1,17 @@
+# Xtensor
+
+> Virtual cloud infrastructure for model hosting and distributed training, served on https://xtensor.de/ and https://cloudservices.xtensor.de/.
+
+## Primary Domains
+- Main site: https://xtensor.de/
+- Cloud services & compute catalog: https://cloudservices.xtensor.de/
+- Compute desk email: capacity@xtensor.de
+- Careers email: careers@xtensor.de
+
+## Pages
+- [Home](https://xtensor.de/): Overview of Xtensor virtual hosting and training cloud, waitlist status, and desktop client entry points.
+- [Compute Catalog](https://cloudservices.xtensor.de/#compute): Standard hosting and Enterprise training pools (Starter Compute, Balanced Inference, Studio Compute, Scale Inference, Training Pro, Cluster Core). All pools are currently Reserved or Busy — waitlist access only.
+- [Download Xtensor Terminal](https://xtensor.de/#download): Desktop installers for Windows (x64, ARM64) and Linux (.deb, .rpm, AppImage). No CLI install options. Access is restricted to signed-in accounts with approved download privilege.
+- [About Xtensor](https://xtensor.de/#about): How Xtensor operates virtual cloud infrastructure across North America, Europe, and India.
+- [Careers](https://xtensor.de/#careers): Fully remote full-time roles across North America, the UK, and Europe (outside India). We value proven skills and real-world experience over formal degrees.
+- [Contact](https://xtensor.de/#contact): Capacity requests, dedicated virtual pools, private networking, annual invoicing, and Xtensor Terminal download access requests.

@@ -17,7 +17,7 @@ import {HomePage, type PageRoute} from './pages/HomePage';
 import {ComputePage} from './pages/ComputePage';
 import {DownloadPage} from './pages/DownloadPage';
 import {AboutPage} from './pages/AboutPage';
-import {CareersPage} from './pages/CareersPage';
+import {CareersPage, OPEN_ROLES} from './pages/CareersPage';
 import {ContactPage} from './pages/ContactPage';
 
 const STORAGE_USER_KEY = 'xtensor_auth_user';
@@ -106,6 +106,10 @@ function getPageFromHash(): PageRoute {
   if ((VALID_PAGES as string[]).includes(hash)) {
     return hash as PageRoute;
   }
+  const pathSegment = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if ((VALID_PAGES as string[]).includes(pathSegment)) {
+    return pathSegment as PageRoute;
+  }
   return 'home';
 }
 
@@ -144,33 +148,53 @@ export default function App() {
     const canonicalUrl = `${seo.canonicalOrigin}/${hashSuffix}`;
     const alternateUrl = `${seo.alternateOrigin}/${hashSuffix}`;
     const isCloudSubdomain = window.location.hostname === 'cloudservices.xtensor.de';
-    const activeUrl = isCloudSubdomain
-      ? `${CLOUD_ORIGIN}/${hashSuffix}`
-      : `${PRIMARY_ORIGIN}/${hashSuffix}`;
+    const activeOrigin = isCloudSubdomain ? CLOUD_ORIGIN : PRIMARY_ORIGIN;
+    const activeUrl = `${activeOrigin}/${hashSuffix}`;
+    const ogImageUrl = `${seo.canonicalOrigin}/og-xtensor.jpg`;
+    const activeDomain = seo.canonicalOrigin.replace(/^https?:\/\//, '');
 
     document.title = seo.title;
 
     const setMeta = (selector: string, content: string) => {
-      let el = document.querySelector<HTMLMetaElement>(selector);
+      const el = document.querySelector<HTMLMetaElement>(selector);
       if (el) el.setAttribute('content', content);
+    };
+
+    const setLink = (selector: string, href: string, extra?: {rel?: string; hreflang?: string; title?: string}) => {
+      let el = document.querySelector<HTMLLinkElement>(selector);
+      if (!el) {
+        el = document.createElement('link');
+        if (extra?.rel) el.rel = extra.rel;
+        if (extra?.hreflang) el.hreflang = extra.hreflang;
+        document.head.appendChild(el);
+      }
+      el.href = href;
+      if (extra?.title) el.title = extra.title;
     };
 
     setMeta('meta[name="description"]', seo.description);
     setMeta('meta[name="keywords"]', seo.keywords);
+    setMeta(
+      'meta[property="og:site_name"]',
+      activePage === 'compute' ? 'Xtensor Cloud Services' : 'Xtensor'
+    );
     setMeta('meta[property="og:title"]', seo.title);
     setMeta('meta[property="og:description"]', seo.description);
     setMeta('meta[property="og:url"]', activeUrl);
+    setMeta('meta[property="og:image"]', ogImageUrl);
+    setMeta('meta[property="og:image:secure_url"]', ogImageUrl);
+    setMeta('meta[name="twitter:domain"]', activeDomain);
     setMeta('meta[name="twitter:title"]', seo.title);
     setMeta('meta[name="twitter:description"]', seo.description);
     setMeta('meta[name="twitter:url"]', activeUrl);
+    setMeta('meta[name="twitter:image"]', ogImageUrl);
 
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = canonicalUrl;
+    setLink('link[rel="canonical"]', canonicalUrl, {rel: 'canonical'});
+    setLink('link[rel="alternate"][hreflang="en"]', canonicalUrl, {rel: 'alternate', hreflang: 'en'});
+    setLink('link[rel="alternate"][hreflang="x-default"]', canonicalUrl, {
+      rel: 'alternate',
+      hreflang: 'x-default',
+    });
 
     let altDomain = document.querySelector<HTMLLinkElement>('link[rel="alternate"][data-xtensor-alt]');
     if (!altDomain) {
@@ -216,6 +240,13 @@ export default function App() {
         url: canonicalUrl,
         name: seo.title,
         description: seo.description,
+        inLanguage: 'en',
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: ogImageUrl,
+          width: 1376,
+          height: 768,
+        },
         isPartOf: {
           '@id':
             seo.canonicalOrigin === CLOUD_ORIGIN
@@ -232,19 +263,87 @@ export default function App() {
 
     if (activePage === 'compute') {
       graph.push({
-        '@type': 'OfferCatalog',
-        name: 'Xtensor Cloud Services Compute Catalog',
+        '@type': 'Service',
+        '@id': `${CLOUD_ORIGIN}/#compute-service`,
+        name: 'Xtensor Cloud Services Compute Pools',
+        serviceType: 'Virtual Cloud Compute for Hosting and Training',
         url: `${CLOUD_ORIGIN}/#compute`,
-        itemListElement: GPU_CATALOG.map((tier) => ({
-          '@type': 'Offer',
-          name: tier.model,
-          category: tier.tier,
-          description: `${tier.bestFor} (${tier.status})`,
-          price: tier.hourlyRate.toFixed(2),
-          priceCurrency: 'USD',
-          availability: 'https://schema.org/PreOrder',
+        provider: {'@id': `${PRIMARY_ORIGIN}/#organization`},
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Xtensor Cloud Services Compute Catalog',
           url: `${CLOUD_ORIGIN}/#compute`,
-        })),
+          itemListElement: GPU_CATALOG.map((tier) => ({
+            '@type': 'Offer',
+            name: tier.model,
+            category: tier.tier,
+            description: `${tier.bestFor} (${tier.status})`,
+            price: tier.hourlyRate.toFixed(2),
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/PreOrder',
+            url: `${CLOUD_ORIGIN}/#compute`,
+          })),
+        },
+      });
+    }
+
+    if (activePage === 'download') {
+      graph.push({
+        '@type': 'SoftwareApplication',
+        '@id': `${PRIMARY_ORIGIN}/#terminal-app`,
+        name: 'Xtensor Terminal',
+        url: `${PRIMARY_ORIGIN}/#download`,
+        downloadUrl: `${PRIMARY_ORIGIN}/#download`,
+        applicationCategory: 'DeveloperApplication',
+        applicationSubCategory: 'Virtual Cloud Client',
+        operatingSystem: 'Windows 10, Windows 11, Linux (Debian, Ubuntu, Fedora, RHEL, AppImage)',
+        description:
+          'Desktop client for Windows and Linux. Available exclusively to signed-in Xtensor accounts with approved download privilege.',
+        publisher: {'@id': `${PRIMARY_ORIGIN}/#organization`},
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/LimitedAvailability',
+        },
+      });
+    }
+
+    if (activePage === 'careers') {
+      const regionMap = [
+        {'@type': 'Country', name: 'United States'},
+        {'@type': 'Country', name: 'Canada'},
+        {'@type': 'Country', name: 'United Kingdom'},
+        {'@type': 'Place', name: 'Europe'},
+      ];
+      OPEN_ROLES.forEach((role) => {
+        graph.push({
+          '@type': 'JobPosting',
+          title: role.title,
+          description: `${role.summary} Requirements: ${role.requirements.join('; ')}. We value skills and experience over formal degrees.`,
+          employmentType: 'FULL_TIME',
+          datePosted: '2026-12-01',
+          validThrough: '2027-06-30',
+          jobLocationType: 'TELECOMMUTE',
+          applicantLocationRequirements: regionMap,
+          educationRequirements: {
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: 'no formal degree required',
+          },
+          hiringOrganization: {
+            '@type': 'Organization',
+            name: 'Xtensor',
+            sameAs: `${PRIMARY_ORIGIN}/`,
+            logo: `${PRIMARY_ORIGIN}/og-xtensor.jpg`,
+          },
+          directApply: true,
+          url: `${PRIMARY_ORIGIN}/#careers`,
+          identifier: {
+            '@type': 'PropertyValue',
+            name: 'Xtensor',
+            value: role.id,
+          },
+        });
       });
     }
 

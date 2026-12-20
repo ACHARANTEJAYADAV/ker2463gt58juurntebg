@@ -1,66 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <!-- Primary domain: xtensor.de -->
   <url>
     <loc>https://xtensor.de/</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xtensor.de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xtensor.de/" />
+    <xhtml:link rel="alternate" href="https://cloudservices.xtensor.de/" />
+    <image:image>
+      <image:loc>https://xtensor.de/og-xtensor.jpg</image:loc>
+      <image:title>Xtensor — Virtual Cloud for Hosting &amp; Training</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://xtensor.de/#compute</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cloudservices.xtensor.de/#compute" />
+    <xhtml:link rel="alternate" href="https://xtensor.de/#compute" />
   </url>
   <url>
     <loc>https://xtensor.de/#download</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xtensor.de/#download" />
+    <xhtml:link rel="alternate" href="https://cloudservices.xtensor.de/#download" />
   </url>
   <url>
     <loc>https://xtensor.de/#about</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xtensor.de/#about" />
+    <xhtml:link rel="alternate" href="https://cloudservices.xtensor.de/#about" />
   </url>
   <url>
     <loc>https://xtensor.de/#careers</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xtensor.de/#careers" />
+    <xhtml:link rel="alternate" href="https://cloudservices.xtensor.de/#careers" />
   </url>
   <url>
     <loc>https://xtensor.de/#contact</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xtensor.de/#contact" />
+    <xhtml:link rel="alternate" href="https://cloudservices.xtensor.de/#contact" />
   </url>
 
   <!-- Cloud services subdomain: cloudservices.xtensor.de -->
   <url>
     <loc>https://cloudservices.xtensor.de/</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cloudservices.xtensor.de/" />
+    <xhtml:link rel="alternate" href="https://xtensor.de/" />
+    <image:image>
+      <image:loc>https://cloudservices.xtensor.de/og-xtensor.jpg</image:loc>
+      <image:title>Xtensor Cloud Services — Virtual Compute Catalog &amp; Waitlist</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cloudservices.xtensor.de/#compute</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cloudservices.xtensor.de/#compute" />
+    <xhtml:link rel="alternate" href="https://xtensor.de/#compute" />
   </url>
   <url>
     <loc>https://cloudservices.xtensor.de/#download</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xtensor.de/#download" />
+    <xhtml:link rel="alternate" href="https://cloudservices.xtensor.de/#download" />
   </url>
   <url>
     <loc>https://cloudservices.xtensor.de/#about</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xtensor.de/#about" />
+    <xhtml:link rel="alternate" href="https://cloudservices.xtensor.de/#about" />
   </url>
   <url>
     <loc>https://cloudservices.xtensor.de/#careers</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xtensor.de/#careers" />
+    <xhtml:link rel="alternate" href="https://cloudservices.xtensor.de/#careers" />
   </url>
   <url>
     <loc>https://cloudservices.xtensor.de/#contact</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xtensor.de/#contact" />
+    <xhtml:link rel="alternate" href="https://cloudservices.xtensor.de/#contact" />
   </url>
 </urlset>

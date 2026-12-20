@@ -1,0 +1,7 @@
+/* SITE */
+Name: Xtensor
+Domains: https://xtensor.de/ , https://cloudservices.xtensor.de/
+Contact: capacity@xtensor.de
+Careers: careers@xtensor.de
+Standards: HTML5, CSS3, Schema.org JSON-LD, OpenGraph, Twitter Cards
+Language: English

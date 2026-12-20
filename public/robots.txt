@@ -1,5 +1,22 @@
+# Xtensor — robots.txt for xtensor.de & cloudservices.xtensor.de
 User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
 Sitemap: https://xtensor.de/sitemap.xml
+Sitemap: https://cloudservices.xtensor.de/sitemap.xml
 Host: https://xtensor.de
