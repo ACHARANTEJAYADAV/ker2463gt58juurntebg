@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xtensor.de/sitemap.xml
+Host: https://xtensor.de
